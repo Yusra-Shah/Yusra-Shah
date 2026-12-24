@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero-crimson.png" alt="Yusra Batool portfolio artwork in a crimson anime aesthetic" width="100%">
+<img src="assets/hero-crimson.png" alt="Crimson artwork chosen for Yusra Batool's portfolio" width="100%">
 
 <br>
 
@@ -20,102 +20,109 @@ I'm a Computer Science student at **Sukkur IBA University, Pakistan**, focused o
 My current interests include **machine learning, agentic AI, Generative AI, geospatial intelligence, and production minded software**. I care about building systems that are useful, carefully evaluated, and honest about their limitations.
 
 <div align="center">
-
-<img src="assets/binary-globe-dark.gif" alt="Animated globe formed from binary digits" width="210">
-
+<img src="assets/binary-globe-dark.gif" alt="A globe formed from moving binary digits" width="190">
 </div>
 
-## Featured work
-
-### Thermal Anomaly Classifier
-
-<div align="center">
-<img src="assets/satellite-orbit.gif" alt="Satellite orbiting Earth for the Thermal Anomaly Classifier project" width="100%">
-</div>
-
-**Separating temporary fire activity from persistent industrial heat using satellite observations.**
-
-A machine learning project that classifies NASA FIRMS VIIRS 375 m detections as fire, static, or uncertain. I led a team of three, built the data and feature pipeline, and presented the project.
-
-**What I built**
-
-- Created two feature tiers with 10 instant features and 29 historical features, including repeat detection, persistence, and deviation from a cell's usual heat.
-- Compared Logistic Regression, Random Forest, XGBoost, and MLP. Selected a 100 tree XGBoost model with a 0.3 MB footprint compared with 714 MB for Random Forest.
-- Designed rigorous evaluation using spatially grouped splits, temporal holdouts, five random seeds, leave one region out testing, out of fold thresholds, leakage checks, and baseline comparisons.
-- Built a Streamlit application, FastAPI service, live NOAA data pipeline, geospatial context, CSV inference flow, and automated tests.
-
-**Results**
-
-| Measure | Result |
-|:--|--:|
-| History model on unseen locations | **0.905 PR AUC** |
-| History model on future months | **0.927 PR AUC** |
-| Five seed average | **0.921 PR AUC** |
-| Precision, recall, F1 on unseen places | **0.893 / 0.781 / 0.833** |
-| Transfer to NOAA 20 and NOAA 21 | **0.910 / 0.921 PR AUC** |
-| History calibration error | **0.0280 to 0.0007** |
-
-The dataset contains **2,349,116 detections** across eight regions on five continents from January to June 2025. The key finding was that historical time based features, rather than a larger model, drove the improvement from 0.244 to 0.905 PR AUC.
-
-**My role and impact**
-
-- Engineered a two tier feature pipeline with 10 instant and 29 historical features across 2.35 million NASA FIRMS detections from eight regions.
-- Evaluated four model families with spatial, temporal, five seed, and regional validation, achieving 0.905 PR AUC on unseen locations and 0.927 on future months.
-- Reduced expected calibration error from 0.0280 to 0.0007 and implemented a calibrated three band classifier with an operating precision target of at least 0.90.
-- Delivered an integrated platform combining Streamlit, FastAPI, live NOAA 20 and NOAA 21 data, geospatial enrichment, CSV inference, and automated tests.
-
-**Technology:** Python, pandas, scikit learn, XGBoost, Streamlit, FastAPI, MapLibre, Parquet, pytest, NASA FIRMS, NOAA
-
-[View the project repository](https://github.com/Yusra-Shah/thermal-anomaly-classifier)
-
-<sub>Research limitations: labels originate from NASA's type field and are partly circular with historical features. Live predictions are not independently verified against ground truth. The fire class includes crop burning.</sub>
-
-## More projects
+## Selected projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<strong><a href="https://github.com/Yusra-Shah/Pneumo-Scan">Pneumo Scan</a></strong><br>
-Explainable chest X ray classification with visual explanations.<br>
+
+### Thermal Anomaly Classifier
+
+Classifies NASA FIRMS VIIRS satellite detections as fire, static heat, or uncertain. I led a team of three and built the data and feature pipeline.
+
+**0.905 PR AUC** on unseen locations · **0.927 PR AUC** on future months · **2.35M detections** across eight regions.
+
+Built 10 instant and 29 historical features, compared four model families, and evaluated with spatial, temporal, five seed, and regional holdouts. Delivered a Streamlit app, FastAPI service, live NOAA data pipeline, geospatial context, and automated tests.
+
+<sub>Python · pandas · scikit learn · XGBoost · Streamlit · FastAPI · MapLibre · Parquet · pytest</sub>
+
+[Explore the project](https://github.com/Yusra-Shah/thermal-anomaly-classifier)
+
+</td>
+<td width="50%" valign="top">
+
+### Pneumo Scan
+
+Explainable chest X ray classification with visual explanations to make model predictions easier to inspect.
+
 <sub>PyTorch · DenseNet 121 · Grad CAM · Streamlit</sub>
+
+[Explore the project](https://github.com/Yusra-Shah/Pneumo-Scan)
+
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
-<strong><a href="https://github.com/Yusra-Shah/job-application-assistant">SmartApply</a></strong><br>
-Multi agent job application workflow with persistent tracking and memory.<br>
+
+### SmartApply
+
+Multi agent job application workflow with persistent tracking and memory, built around practical agent orchestration.
+
 <sub>Google ADK · Gemini · FastMCP · Firestore · Cloud Run</sub>
+
+[Explore the project](https://github.com/Yusra-Shah/job-application-assistant)
+
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
-<strong>ElderBridge GuardianOS</strong><br>
-Android safety assistant for older adults. Top 75 of 424 teams in the USAII Global AI Hackathon 2026.<br>
+
+### ElderBridge GuardianOS
+
+Android safety assistant for older adults. Placed in the **Top 75 of 424 teams** in the USAII Global AI Hackathon 2026.
+
 <sub>Kotlin · Jetpack Compose · FastAPI · LangGraph</sub>
-</td>
-<td width="50%" valign="top">
-<strong><a href="https://github.com/Yusra-Shah/Medi-Guide-AI-Agent">MediGuide AI</a></strong><br>
-Multi agent medical information assistant.<br>
-<sub>Google ADK · Gemini · LangChain · Cloud Run</sub>
+
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<strong><a href="https://github.com/Yusra-Shah/AI-Journal">Matcha Journal</a></strong><br>
-AI journaling companion built solo in under 24 hours at MLH AI Hackfest 2026.<br>
-<sub>Streamlit · Groq · LLaMA 3.3 · MongoDB</sub>
+
+### MediGuide AI
+
+Multi agent medical information assistant built with a cloud deployed agent workflow.
+
+<sub>Google ADK · Gemini · LangChain · Cloud Run</sub>
+
+[Explore the project](https://github.com/Yusra-Shah/Medi-Guide-AI-Agent)
+
 </td>
 <td width="50%" valign="top">
-<strong><a href="https://github.com/Yusra-Shah/maze-adventure">Maze Adventure</a></strong><br>
-Interactive maze game with animated BFS, DFS, and Dijkstra pathfinding.<br>
+
+### Matcha Journal
+
+AI journaling companion built solo in under 24 hours at MLH AI Hackfest 2026.
+
+<sub>Streamlit · Groq · LLaMA 3.3 · MongoDB</sub>
+
+[Explore the project](https://github.com/Yusra-Shah/AI-Journal)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### Maze Adventure
+
+Interactive maze game with animated BFS, DFS, and Dijkstra pathfinding.
+
 <sub>Java · Swing · Graph Algorithms</sub>
+
+[Explore the project](https://github.com/Yusra-Shah/maze-adventure)
+
+</td>
+<td width="50%" valign="top">
+
+### More work
+
+Explore my repositories for experiments, coursework, data projects, and software builds.
+
+[Browse all repositories](https://github.com/Yusra-Shah?tab=repositories)
+
 </td>
 </tr>
 </table>
-
-<div align="center">
-<a href="https://github.com/Yusra-Shah?tab=repositories">Explore all repositories</a>
-<br><br>
-<img src="assets/project-card-flip-dark.gif" alt="Animated project cards" width="78%">
-</div>
 
 ## Technical toolkit
 
@@ -131,7 +138,7 @@ Interactive maze game with animated BFS, DFS, and Dijkstra pathfinding.<br>
 **AI, machine learning, and data**
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-A50021?style=flat-square&logo=pytorch&logoColor=white)
-![Scikit learn](https://img.shields.io/badge/Scikit--learn-181818?style=flat-square&logo=scikitlearn&logoColor=white)
+![Scikit learn](https://img.shields.io/badge/Scikit_learn-181818?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-181818?style=flat-square&logo=pandas&logoColor=white)
 ![Google ADK](https://img.shields.io/badge/Google_ADK-A50021?style=flat-square&logo=google&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-181818?style=flat-square)
@@ -175,7 +182,7 @@ I enjoy helping create spaces where students can explore AI, software developmen
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Yusra-Shah/Yusra-Shah/output/github-contribution-grid-snake.svg" alt="Animated GitHub contribution snake" width="100%">
+<img src="https://raw.githubusercontent.com/Yusra-Shah/Yusra-Shah/output/github-contribution-grid-snake.svg" alt="GitHub contribution activity" width="100%">
 
 [![Yusra's GitHub activity graph](https://github-readme-activity-graph.vercel.app/graph?username=Yusra-Shah&bg_color=00000000&color=A50021&line=A50021&point=FFFFFF&area=true&hide_border=true)](https://github.com/Yusra-Shah)
 
